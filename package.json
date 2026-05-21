@@ -10,7 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.2.5"
+    "animejs": "^4.4.1",
+    "astro": "^6.3.6"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
