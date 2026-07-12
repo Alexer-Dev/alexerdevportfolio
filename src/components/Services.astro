@@ -1,0 +1,455 @@
+---
+const packages = [
+	{
+		id: 'essential',
+		nameEs: 'Web Esencial',
+		nameEn: 'Essential Website',
+		price: '€500',
+		periodEs: 'proyecto único',
+		periodEn: 'one-time project',
+		descEs: 'Ideal para negocios locales que necesitan presencia online profesional.',
+		descEn: 'Ideal for local businesses that need a professional online presence.',
+		featured: false,
+		featuresEs: [
+			'Diseño responsive (móvil + escritorio)',
+			'Hasta 5 secciones (inicio, sobre nosotros, servicios, contacto...)',
+			'Formulario de contacto funcional',
+			'SEO básico + Google Maps',
+			'Entrega en 1-2 semanas'
+		],
+		featuresEn: [
+			'Responsive design (mobile + desktop)',
+			'Up to 5 sections (home, about, services, contact...)',
+			'Working contact form',
+			'Basic SEO + Google Maps',
+			'Delivery in 1-2 weeks'
+		]
+	},
+	{
+		id: 'professional',
+		nameEs: 'Web Profesional',
+		nameEn: 'Professional Website',
+		price: '€700 - €900',
+		periodEs: 'proyecto único',
+		periodEn: 'one-time project',
+		descEs: 'Para restaurantes y negocios de hospitality que necesitan más funcionalidad.',
+		descEn: 'For restaurants and hospitality businesses that need more functionality.',
+		featured: true,
+		featuresEs: [
+			'Todo lo de Web Esencial',
+			'Menú / catálogo dinámico',
+			'Galería de fotos y multilenguaje (ES/EN/IT)',
+			'Integración con Google Business y redes sociales',
+			'Optimización de imágenes y velocidad de carga',
+			'Entrega en 2-3 semanas'
+		],
+		featuresEn: [
+			'Everything in Essential',
+			'Dynamic menu / catalogue',
+			'Photo gallery and multilingual support (ES/EN/IT)',
+			'Google Business and social media integration',
+			'Image optimization and fast loading',
+			'Delivery in 2-3 weeks'
+		]
+	},
+	{
+		id: 'maintenance',
+		nameEs: 'Mantenimiento Mensual',
+		nameEn: 'Monthly Maintenance',
+		price: '€30 - €50',
+		periodEs: 'por mes',
+		periodEn: 'per month',
+		descEs: 'Complemento ideal para mantener tu web actualizada y funcionando siempre.',
+		descEn: 'The ideal add-on to keep your website updated and always running.',
+		featured: false,
+		featuresEs: [
+			'Actualización de contenido (textos, precios, fotos)',
+			'Copias de seguridad periódicas',
+			'Monitoreo de disponibilidad',
+			'Pequeños ajustes y correcciones',
+			'Soporte por email/WhatsApp'
+		],
+		featuresEn: [
+			'Content updates (text, prices, photos)',
+			'Periodic backups',
+			'Uptime monitoring',
+			'Small tweaks and fixes',
+			'Email/WhatsApp support'
+		]
+	}
+];
+---
+
+<section id="services">
+	<div class="container">
+		<h2 class="section-title">
+			<span class="title-number">04.</span>
+			<span class="title-text" data-lang-es="Servicios" data-lang-en="Services">Servicios</span>
+		</h2>
+		<p class="services-intro" data-lang-es="Paquetes claros, sin sorpresas. Elige el que mejor se adapte a tu negocio." data-lang-en="Clear packages, no surprises. Choose the one that fits your business best.">
+			Paquetes claros, sin sorpresas. Elige el que mejor se adapte a tu negocio.
+		</p>
+
+		<div class="packages-grid">
+			{packages.map((pkg) => (
+				<div class:list={['package-card', { featured: pkg.featured }]}>
+					{pkg.featured && (
+						<div class="featured-badge" data-lang-es="Más elegido" data-lang-en="Most popular">Más elegido</div>
+					)}
+					<h3 class="package-name" data-lang-es={pkg.nameEs} data-lang-en={pkg.nameEn}>{pkg.nameEs}</h3>
+					<p class="package-desc" data-lang-es={pkg.descEs} data-lang-en={pkg.descEn}>{pkg.descEs}</p>
+					<div class="package-price">
+						<span class="price-amount">{pkg.price}</span>
+						<span class="price-period" data-lang-es={pkg.periodEs} data-lang-en={pkg.periodEn}>{pkg.periodEs}</span>
+					</div>
+					<ul class="package-features">
+						{pkg.featuresEs.map((featEs, i) => (
+							<li data-lang-es={featEs} data-lang-en={pkg.featuresEn[i]}>
+								<span class="check">✓</span> {featEs}
+							</li>
+						))}
+					</ul>
+					<div class="btn-3d-wrapper">
+						<a href="#contact" class="gamer-btn-3d package-cta" data-lang-es="Solicitar Presupuesto" data-lang-en="Request a Quote">
+							<span class="btn-3d-shadow"></span>
+							<span class="btn-3d-edge"></span>
+							<span class="btn-3d-front">
+								<span class="btn-3d-text">Solicitar Presupuesto</span>
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-3d-arrow">
+									<path d="M7 17L17 7M17 7H7M17 7V17"/>
+								</svg>
+							</span>
+						</a>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	#services {
+		min-height: 100vh;
+		padding: 4rem 2rem;
+		display: flex;
+		align-items: center;
+	}
+
+	.container {
+		max-width: 1300px;
+		margin: 0 auto;
+		width: 100%;
+	}
+
+	.section-title {
+		font-size: clamp(2rem, 5vw, 3rem);
+		color: var(--color-text);
+		margin-bottom: 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.title-number {
+		font-size: 1.5rem;
+		color: var(--color-primary);
+		font-family: var(--font-heading);
+	}
+
+	.section-title::after {
+		content: '';
+		flex: 1;
+		height: 2px;
+		background: linear-gradient(to right, var(--color-primary), transparent);
+		margin-left: 2rem;
+	}
+
+	.services-intro {
+		color: var(--color-text-muted);
+		font-size: 1.1rem;
+		margin-bottom: 3rem;
+		max-width: 600px;
+	}
+
+	.packages-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.package-card {
+		background: rgba(20, 27, 58, 0.7);
+		border: 2px solid rgba(0, 240, 255, 0.15);
+		border-radius: 20px;
+		padding: 2.5rem 2rem;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		transition: all 0.3s ease;
+		backdrop-filter: blur(10px);
+	}
+
+	.package-card:hover {
+		transform: translateY(-6px);
+		border-color: var(--color-primary);
+		box-shadow: 0 15px 40px rgba(0, 240, 255, 0.15);
+	}
+
+	.package-card.featured {
+		border-color: var(--color-secondary);
+		box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+		transform: scale(1.03);
+	}
+
+	.package-card.featured:hover {
+		transform: scale(1.03) translateY(-6px);
+		box-shadow: 0 15px 40px rgba(0, 255, 136, 0.25);
+	}
+
+	.featured-badge {
+		position: absolute;
+		top: -14px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: var(--color-secondary);
+		color: var(--color-bg);
+		font-family: var(--font-heading);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		padding: 0.4rem 1.2rem;
+		border-radius: 20px;
+		text-transform: uppercase;
+		box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+	}
+
+	.package-name {
+		font-size: 1.4rem;
+		color: var(--color-text);
+	}
+
+	.package-desc {
+		color: var(--color-text-muted);
+		font-size: 0.95rem;
+		line-height: 1.5;
+		min-height: 3rem;
+	}
+
+	.package-price {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+	}
+
+	.price-amount {
+		font-family: var(--font-heading);
+		font-size: 1.8rem;
+		font-weight: 900;
+		color: var(--color-primary);
+		text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+	}
+
+	.featured .price-amount {
+		color: var(--color-secondary);
+		text-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+	}
+
+	.price-period {
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+	}
+
+	.package-features {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		flex: 1;
+	}
+
+	.package-features li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+
+	.check {
+		color: var(--color-secondary);
+		font-weight: 700;
+		flex-shrink: 0;
+	}
+
+	.btn-3d-wrapper {
+		margin-top: 0.5rem;
+		display: flex;
+		justify-content: center;
+	}
+
+	.gamer-btn-3d {
+		position: relative;
+		display: inline-block;
+		background: transparent;
+		padding: 0;
+		cursor: pointer;
+		user-select: none;
+		text-decoration: none;
+		width: 100%;
+	}
+
+	.btn-3d-shadow {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 8px;
+		background: rgba(0, 0, 0, 0.5);
+		will-change: transform;
+		transform: translateY(4px);
+		transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
+		filter: blur(2px);
+	}
+
+	.btn-3d-edge {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 8px;
+		background: linear-gradient(
+			to left,
+			rgba(0, 0, 0, 0.4) 0%,
+			transparent 15%,
+			transparent 85%,
+			rgba(0, 0, 0, 0.4) 100%
+		), var(--color-primary);
+		filter: brightness(0.6);
+	}
+
+	.featured .btn-3d-edge {
+		background: linear-gradient(
+			to left,
+			rgba(0, 0, 0, 0.4) 0%,
+			transparent 15%,
+			transparent 85%,
+			rgba(0, 0, 0, 0.4) 100%
+		), var(--color-secondary);
+	}
+
+	.btn-3d-front {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		padding: 0.8rem 1.3rem;
+		border-radius: 8px;
+		background: #0f172a;
+		color: var(--color-primary);
+		border: 2px solid var(--color-primary);
+		font-weight: 600;
+		font-size: 0.9rem;
+		font-family: var(--font-heading);
+		will-change: transform;
+		transform: translateY(-5px);
+		transition: transform 600ms cubic-bezier(.3, .7, .4, 1), background 300ms, color 300ms;
+	}
+
+	.featured .btn-3d-front {
+		color: var(--color-secondary);
+		border-color: var(--color-secondary);
+	}
+
+	.btn-3d-arrow {
+		transition: transform 250ms ease;
+	}
+
+	.gamer-btn-3d:hover .btn-3d-front {
+		transform: translateY(-7px);
+		background: var(--color-primary);
+		color: #0a0e27;
+	}
+
+	.featured .gamer-btn-3d:hover .btn-3d-front {
+		background: var(--color-secondary);
+	}
+
+	.gamer-btn-3d:hover .btn-3d-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.gamer-btn-3d:hover .btn-3d-shadow {
+		transform: translateY(6px);
+	}
+
+	.gamer-btn-3d:active .btn-3d-front {
+		transform: translateY(-1px);
+		transition: transform 34ms;
+	}
+
+	.gamer-btn-3d:active .btn-3d-shadow {
+		transform: translateY(1px);
+		transition: transform 34ms;
+	}
+
+	@media (max-width: 968px) {
+		#services {
+			padding: 6rem 1.5rem;
+		}
+
+		.package-card.featured {
+			transform: scale(1);
+		}
+
+		.package-card.featured:hover {
+			transform: translateY(-6px);
+		}
+	}
+</style>
+
+<script>
+	function updateTranslations() {
+		const currentLang = document.documentElement.getAttribute('data-lang') || 'es';
+		const elements = document.querySelectorAll('#services [data-lang-es][data-lang-en]');
+
+		elements.forEach((el) => {
+			const key = `data-lang-${currentLang}`;
+			const text = el.getAttribute(key);
+			if (!text) return;
+
+			if (el.classList.contains('title-text')) {
+				el.textContent = text;
+			} else if (el.classList.contains('package-cta')) {
+				const textSpan = el.querySelector('.btn-3d-text');
+				if (textSpan) {
+					textSpan.textContent = text;
+				} else {
+					el.textContent = text;
+				}
+			} else if (el.tagName === 'LI') {
+				el.innerHTML = `<span class="check">✓</span> ${text}`;
+			} else {
+				el.textContent = text;
+			}
+		});
+	}
+
+	updateTranslations();
+
+	const observer = new MutationObserver(() => {
+		updateTranslations();
+	});
+
+	observer.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['data-lang']
+	});
+</script>
