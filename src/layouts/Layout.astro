@@ -1,183 +1,245 @@
 ---
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "Alexer Dev | Frontend Developer & Senior IT Support",
+  description = "Frontend Developer specialized in React, Next.js, Astro and TypeScript. 10+ years in IT Support & Systems Administration. Available for freelance projects. Based in Italy.",
+  ogImage = "https://alexerdev.com/og-image.png",
+} = Astro.props;
+
+const siteUrl = "https://alexerdev.com";
+const canonicalUrl = Astro.url ? `${siteUrl}${Astro.url.pathname}` : siteUrl;
 ---
 
 <!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Developer Portfolio | Web & Gaming</title>
-		<!-- SEO General -->
-		<meta name="description" content="Portfolio personal creado con Astro. Mostrando proyectos realizados en desarrollo web con diferentes tecnologías: HTML, CSS, JavaScript, React, Node.js, TypeScript, Tailwind CSS." />
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<meta property="og:image" content="https://alexerdev.com/images/LOGO.png" />
-		<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-		<!-- Open Graph (Redes Sociales) -->
-		<meta property="og:description" content="My Personal Portfolio in Astro." />
-		<meta property="og:title" content="Alexerdev Portfolio" />
-		<meta property="og:url" content="https://alexerdev.com" />
-		<meta name="p:domain_verify" content="308ed68548004d2cab73ae74b3aca658"/>
-	</head>
-	<body>
-		<script type="application/ld+json">
-		{
-		"@context": "https://schema.org",
-		"@type": "WebPage",
-		"name": "Alexerdev Portfolio",
-		"description": "Personal Portfolio",
-		"url": "alexerdev.com"
-		}
-		</script>
-		<div class="grid-background"></div>
-		<LanguageSwitcher />
-		<div class="logo-container">
-			<div class="logo-circle">
-				<img src="/LOGO.png" alt="Logo personal" />
-			</div>
-		</div>
-		<slot />
-	</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- ═══════════════════════════════════════
+         PRIMARY SEO
+    ═══════════════════════════════════════ -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Alexer Alfonzo" />
+    <meta name="keywords" content="frontend developer, React, Next.js, Astro, TypeScript, IT support, web developer Italy, freelance developer" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- ═══════════════════════════════════════
+         OPEN GRAPH — Facebook, LinkedIn, WhatsApp
+    ═══════════════════════════════════════ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content="Alexer Dev" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alexer Dev — Frontend Developer & Senior IT Support" />
+    <meta property="og:image:type" content="image/png" />
+
+    <!-- ═══════════════════════════════════════
+         TWITTER / X CARD
+    ═══════════════════════════════════════ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Alexer Dev — Frontend Developer & Senior IT Support" />
+
+    <!-- ═══════════════════════════════════════
+         FAVICONS
+    ═══════════════════════════════════════ -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- ═══════════════════════════════════════
+         SCHEMA.ORG — Structured Data
+    ═══════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alexer Alfonzo",
+      "url": "https://alexerdev.com",
+      "image": "https://alexerdev.com/LOGO.png",
+      "jobTitle": "Frontend Developer & Senior IT Support Specialist",
+      "description": "Frontend Developer specialized in React, Next.js, Astro and TypeScript with 10+ years of IT Support experience.",
+      "sameAs": [
+        "https://github.com/Alexer-Dev",
+        "https://www.linkedin.com/in/alexer-alfonzo/"
+      ],
+      "knowsAbout": ["React", "Next.js", "Astro", "TypeScript", "JavaScript", "IT Support", "Networking", "Active Directory"],
+      "offers": {
+        "@type": "Offer",
+        "description": "Freelance web development and IT consulting services"
+      }
+    }
+    </script>
+
+    <!-- ═══════════════════════════════════════
+         FONTS — Preconnect first for performance
+    ═══════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Pinterest domain verification (keep as-is) -->
+    <meta name="p:domain_verify" content="308ed68548004d2cab73ae74b3aca658" />
+  </head>
+
+  <body>
+    <div class="grid-background"></div>
+    <LanguageSwitcher />
+    <div class="logo-container">
+      <div class="logo-circle">
+        <img src="/LOGO.png" alt="Alexer Dev Logo" width="120" height="120" />
+      </div>
+    </div>
+    <slot />
+  </body>
 </html>
 
 <style is:global>
-	:root {
-		--color-primary: #00f0ff;
-		--color-secondary: #00ff88;
-		--color-accent: #ff6b00;
-		--color-bg: #0a0e27;
-		--color-bg-secondary: #141b3a;
-		--color-text: #e0e6ff;
-		--color-text-muted: #8892b5;
-		--font-heading: 'Orbitron', sans-serif;
-		--font-body: 'Inter', sans-serif;
-	}
+  :root {
+    --color-primary: #00f0ff;
+    --color-secondary: #00ff88;
+    --color-accent: #ff6b00;
+    --color-bg: #0a0e27;
+    --color-bg-secondary: #141b3a;
+    --color-text: #e0e6ff;
+    --color-text-muted: #8892b5;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
 
-	* {
-		box-sizing: border-box;
-		margin: 0;
-		padding: 0;
-	}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-	html, body {
-		overflow-x: hidden;
-		max-width: 100%;
-		background: var(--color-bg);
-		color: var(--color-text);
-		font-family: var(--font-body);
-		min-height: 100vh;
-	}
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+  }
 
-	body {
-		position: relative;
-	}
+  body {
+    position: relative;
+  }
 
-	.grid-background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background-image:
-			linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-			linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-		background-size: 50px 50px;
-		z-index: -1;
-		animation: gridMove 20s linear infinite;
-	}
+  .grid-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    animation: gridMove 20s linear infinite;
+  }
 
-	.grid-background::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
-		animation: pulse 9s ease-in-out infinite;
-	}
+  .grid-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+    animation: pulse 9s ease-in-out infinite;
+  }
 
-	@keyframes gridMove {
-		0% {
-			transform: translateY(0);
-		}
-		100% {
-			transform: translateY(50px);
-		}
-	}
+  @keyframes gridMove {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(50px); }
+  }
 
-	@keyframes pulse {
-		0%, 100% {
-			opacity: 0.5;
-		}
-		50% {
-			opacity: 1;
-		}
-	}
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 1; }
+  }
 
-	h1, h2, h3 {
-		font-family: var(--font-heading);
-		font-weight: 700;
-	}
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
 
-	section {
-		position: relative;
-		z-index: 1;
-	}
+  section {
+    position: relative;
+    z-index: 1;
+  }
 
-	.logo-container {
-		position: fixed;
-		top: 20px;
-		left: 20px;
-		z-index: 10;
-	}
+  .logo-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+  }
 
-	.logo-circle {
-		width: 120px;
-		height: 120px;
-		border-radius: 50%;
-		background: rgba(0, 240, 255, 0.1);
-		border: 2px solid var(--color-primary);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transition: all 0.3s ease;
-		box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-		padding: 8px;
-	}
+  .logo-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(0, 240, 255, 0.1);
+    border: 2px solid var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    padding: 8px;
+  }
 
-	.logo-circle:hover {
-		box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
-		transform: scale(1.1);
-		background: rgba(0, 240, 255, 0.2);
-	}
+  .logo-circle:hover {
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+    transform: scale(1.1);
+    background: rgba(0, 240, 255, 0.2);
+  }
 
-	.logo-circle img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		display: block;
-	}
+  .logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
 
-	@media (max-width: 968px) {
-		.logo-circle {
-			width: 100px;
-			height: 100px;
-		}
-	}
+  @media (max-width: 968px) {
+    .logo-circle {
+      width: 100px;
+      height: 100px;
+    }
+  }
 
-	@media (max-width: 480px) {
-		.logo-container {
-			top: 15px;
-			left: 15px;
-		}
-
-		.logo-circle {
-			width: 80px;
-			height: 80px;
-		}
-	}
+  @media (max-width: 480px) {
+    .logo-container {
+      top: 15px;
+      left: 15px;
+    }
+    .logo-circle {
+      width: 80px;
+      height: 80px;
+    }
+  }
 </style>
