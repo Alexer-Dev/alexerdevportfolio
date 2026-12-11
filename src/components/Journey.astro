@@ -10,16 +10,16 @@
 		<div class="jv-cerca" id="jv-cerca" aria-hidden="true"></div>
 
 		<div class="jv-head" id="jv-head">
-			<h2 id="jv-title">Un recorrido por lo que hago</h2>
-			<p id="jv-sub">Baja con el scroll: cada nodo es un servicio o un proyecto real.</p>
+			<h2 id="jv-title" data-decode>Un recorrido por lo que hago</h2>
+			<p id="jv-sub" data-decode>Baja con el scroll: cada nodo es un servicio o un proyecto real.</p>
 		</div>
 
 		<div class="jv-mundo" id="jv-mundo"></div>
 
 		<aside class="jv-ficha" id="jv-ficha" hidden>
 			<div class="jv-tag" id="jv-ftag"></div>
-			<h3 id="jv-ftit"></h3>
-			<p id="jv-ftxt"></p>
+			<h3 id="jv-ftit" data-decode></h3>
+			<p id="jv-ftxt" data-decode></p>
 			<a class="jv-btn" id="jv-fbtn" href="#contact"></a>
 		</aside>
 
@@ -166,7 +166,7 @@
 </style>
 
 <script>
-	type L = { es: string; en: string };
+	type L = { es: string; en: string; it: string };
 	type Nodo = {
 		k: 'shot' | 'term' | 'upt' | 'net' | 'ad' | 'tk';
 		img?: string; bar: string; x: number; y: number;
@@ -175,36 +175,36 @@
 
 	const NODOS: Nodo[] = [
 		{ k: 'shot', img: '/viaje/ilda.jpg', bar: 'ilda.tsx', x: -330, y: -30,
-			tag: { es: 'Proyecto', en: 'Project' }, n: { es: 'Cantina de vinos ILDA', en: 'ILDA Wine Cellar' },
-			d: { es: 'Catálogo de vinos, galería de fotos y vinos destacados. Hecho con Astro.', en: 'Wine catalogue, photo gallery and featured wines. Built with Astro.' },
+			tag: { es: 'Proyecto', en: 'Project', it: 'Progetto' }, n: { es: 'Cantina de vinos ILDA', en: 'ILDA Wine Cellar', it: 'Cantina ILDA' },
+			d: { es: 'Catálogo de vinos, galería de fotos y vinos destacados. Hecho con Astro.', en: 'Wine catalogue, photo gallery and featured wines. Built with Astro.', it: 'Catalogo vini, galleria fotografica e vini in evidenza. Realizzato con Astro.' },
 			url: 'https://ildavini.com' },
 		{ k: 'term', bar: 'build.sh', x: -120, y: 60,
-			tag: { es: 'Web', en: 'Web' }, n: { es: 'Web para tu negocio', en: 'Website for your business' },
-			d: { es: 'Sitio profesional con formulario y SEO básico. Desde €500, en 1-2 semanas.', en: 'Professional site with form and basic SEO. From €500, in 1-2 weeks.' },
+			tag: { es: 'Web', en: 'Web', it: 'Web' }, n: { es: 'Web para tu negocio', en: 'Website for your business', it: 'Sito web per la tua attività' },
+			d: { es: 'Sitio profesional con formulario y SEO básico. Desde €500, en 1-2 semanas.', en: 'Professional site with form and basic SEO. From €500, in 1-2 weeks.', it: 'Sito professionale con modulo di contatto e SEO di base. Da €500, in 1-2 settimane.' },
 			cta: '#services' },
 		{ k: 'shot', img: '/viaje/vineria.jpg', bar: 'vineria.tsx', x: -380, y: -60,
-			tag: { es: 'Proyecto', en: 'Project' }, n: { es: 'Vineria Restaurant', en: 'Vineria Restaurant' },
-			d: { es: 'Menú, reservas y galería de fotos para un restaurante. React y TypeScript.', en: 'Menu, bookings and photo gallery for a restaurant. React and TypeScript.' },
+			tag: { es: 'Proyecto', en: 'Project', it: 'Progetto' }, n: { es: 'Vineria Restaurant', en: 'Vineria Restaurant', it: 'Vineria Restaurant' },
+			d: { es: 'Menú, reservas y galería de fotos para un restaurante. React y TypeScript.', en: 'Menu, bookings and photo gallery for a restaurant. React and TypeScript.', it: 'Menu, prenotazioni e galleria fotografica per un ristorante. React e TypeScript.' },
 			url: 'https://lavineriadisalnitro.com' },
 		{ k: 'upt', bar: 'uptime.log', x: -150, y: 50,
-			tag: { es: 'Mantenimiento', en: 'Maintenance' }, n: { es: 'Tu web, siempre arriba', en: 'Your site, always up' },
-			d: { es: 'Copias de seguridad, avisos si se cae y pequeños ajustes. Desde €30 al mes.', en: 'Backups, downtime alerts and small fixes. From €30 per month.' },
+			tag: { es: 'Mantenimiento', en: 'Maintenance', it: 'Manutenzione' }, n: { es: 'Tu web, siempre arriba', en: 'Your site, always up', it: 'Il tuo sito, sempre online' },
+			d: { es: 'Copias de seguridad, avisos si se cae y pequeños ajustes. Desde €30 al mes.', en: 'Backups, downtime alerts and small fixes. From €30 per month.', it: 'Backup, avvisi in caso di blocco e piccole modifiche. Da €30 al mese.' },
 			cta: '#services' },
 		{ k: 'net', bar: 'red.map', x: -360, y: -40,
-			tag: { es: 'Redes', en: 'Networks' }, n: { es: 'Redes y VPN', en: 'Networks and VPN' },
-			d: { es: 'Conexiones estables, Wi-Fi ordenado y acceso remoto seguro para tu equipo.', en: 'Stable connections, tidy Wi-Fi and secure remote access for your team.' },
+			tag: { es: 'Redes', en: 'Networks', it: 'Reti' }, n: { es: 'Redes y VPN', en: 'Networks and VPN', it: 'Reti e VPN' },
+			d: { es: 'Conexiones estables, Wi-Fi ordenado y acceso remoto seguro para tu equipo.', en: 'Stable connections, tidy Wi-Fi and secure remote access for your team.', it: 'Connessioni stabili, Wi-Fi ordinato e accesso remoto sicuro per il tuo team.' },
 			cta: '#contact' },
 		{ k: 'ad', bar: 'active-directory', x: -120, y: 40,
-			tag: { es: 'Servidores', en: 'Servers' }, n: { es: 'Usuarios y permisos', en: 'Users and permissions' },
-			d: { es: 'Active Directory y Windows Server: altas, bajas y carpetas compartidas bajo control.', en: 'Active Directory and Windows Server: onboarding, offboarding and shared folders under control.' },
+			tag: { es: 'Servidores', en: 'Servers', it: 'Server' }, n: { es: 'Usuarios y permisos', en: 'Users and permissions', it: 'Utenti e permessi' },
+			d: { es: 'Active Directory y Windows Server: altas, bajas y carpetas compartidas bajo control.', en: 'Active Directory and Windows Server: onboarding, offboarding and shared folders under control.', it: 'Active Directory e Windows Server: creazione e rimozione utenti e cartelle condivise sotto controllo.' },
 			cta: '#contact' },
 		{ k: 'tk', bar: 'ticket-1042', x: -360, y: -30,
-			tag: { es: 'Soporte', en: 'Support' }, n: { es: 'Soporte remoto', en: 'Remote support' },
-			d: { es: 'Incidencias resueltas el mismo día, con los pasos explicados en lenguaje claro.', en: 'Issues solved the same day, with steps explained in plain language.' },
+			tag: { es: 'Soporte', en: 'Support', it: 'Supporto' }, n: { es: 'Soporte remoto', en: 'Remote support', it: 'Assistenza remota' },
+			d: { es: 'Incidencias resueltas el mismo día, con los pasos explicados en lenguaje claro.', en: 'Issues solved the same day, with steps explained in plain language.', it: 'Problemi risolti in giornata, con i passaggi spiegati in modo chiaro.' },
 			cta: '#contact' },
 		{ k: 'shot', img: '/viaje/news.jpg', bar: 'news.js', x: -140, y: 55,
-			tag: { es: 'Proyecto', en: 'Project' }, n: { es: 'Duck IT Tech News', en: 'Duck IT Tech News' },
-			d: { es: 'Noticias de tecnología y videojuegos con Node.js y Pug.', en: 'Technology and video game news with Node.js and Pug.' },
+			tag: { es: 'Proyecto', en: 'Project', it: 'Progetto' }, n: { es: 'Duck IT Tech News', en: 'Duck IT Tech News', it: 'Duck IT Tech News' },
+			d: { es: 'Noticias de tecnología y videojuegos con Node.js y Pug.', en: 'Technology and video game news with Node.js and Pug.', it: 'Notizie di tecnologia e videogiochi con Node.js e Pug.' },
 			url: 'https://pug-springtail-l92a.squarespace.com/' },
 	];
 
@@ -223,6 +223,13 @@
 			ok: '[ok] ping 12 ms', node: 'trace →',
 			fast: '[!!] scrolling too fast: packets dropped. Slow down.',
 		},
+		it: {
+			title: 'Un viaggio in ciò che faccio',
+			sub: 'Scorri la pagina: ogni nodo è un servizio o un progetto reale.',
+			open: 'Apri il sito', ask: 'Richiedi questo',
+			ok: '[ok] ping 12 ms', node: 'trace →',
+			fast: '[!!] scroll troppo veloce: pacchetti persi. Più piano.',
+		},
 	};
 
 	const $ = (s: string) => document.querySelector(s) as HTMLElement;
@@ -232,7 +239,10 @@
 	const mq = matchMedia('(max-width: 900px)');
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const R = (a: number, b: number) => a + Math.random() * (b - a);
-	const lang = (): 'es' | 'en' => (document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es');
+	const lang = (): 'es' | 'en' | 'it' => {
+		const l = document.documentElement.getAttribute('data-lang');
+		return l === 'en' || l === 'it' ? l : 'es';
+	};
 
 	const Z0 = 500, STEP = 640;
 	const DEPTH = Z0 + NODOS.length * STEP + 300;

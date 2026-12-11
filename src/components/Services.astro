@@ -4,6 +4,16 @@ const packages = [
 		id: 'essential',
 		nameEs: 'Web Esencial',
 		nameEn: 'Essential Website',
+		nameIt: 'Sito Essenziale',
+		periodIt: 'progetto una tantum',
+		descIt: 'Ideale per le attività locali che hanno bisogno di una presenza online professionale.',
+		featuresIt: [
+			'Design responsive (mobile + desktop)',
+			'Fino a 5 sezioni (home, chi siamo, servizi, contatti...)',
+			'Modulo di contatto funzionante',
+			'SEO di base + Google Maps',
+			'Consegna in 1-2 settimane'
+		],
 		price: '€500',
 		periodEs: 'proyecto único',
 		periodEn: 'one-time project',
@@ -29,6 +39,17 @@ const packages = [
 		id: 'professional',
 		nameEs: 'Web Profesional',
 		nameEn: 'Professional Website',
+		nameIt: 'Sito Professionale',
+		periodIt: 'progetto una tantum',
+		descIt: 'Per ristoranti e attività di ospitalità che hanno bisogno di più funzionalità.',
+		featuresIt: [
+			'Tutto il Sito Essenziale',
+			'Menu / catalogo dinamico',
+			'Galleria foto e multilingua (ES/EN/IT)',
+			'Integrazione con Google Business e social',
+			'Ottimizzazione delle immagini e velocità di caricamento',
+			'Consegna in 2-3 settimane'
+		],
 		price: '€700 - €900',
 		periodEs: 'proyecto único',
 		periodEn: 'one-time project',
@@ -56,6 +77,16 @@ const packages = [
 		id: 'maintenance',
 		nameEs: 'Mantenimiento Mensual',
 		nameEn: 'Monthly Maintenance',
+		nameIt: 'Manutenzione Mensile',
+		periodIt: 'al mese',
+		descIt: 'Il complemento ideale per mantenere il tuo sito aggiornato e sempre funzionante.',
+		featuresIt: [
+			'Aggiornamento dei contenuti (testi, prezzi, foto)',
+			'Backup periodici',
+			'Monitoraggio della disponibilità',
+			'Piccole modifiche e correzioni',
+			'Supporto via email/WhatsApp'
+		],
 		price: '€30 - €50',
 		periodEs: 'por mes',
 		periodEn: 'per month',
@@ -84,9 +115,9 @@ const packages = [
 	<div class="container">
 		<h2 class="section-title">
 			<span class="title-number">04.</span>
-			<span class="title-text" data-lang-es="Servicios" data-lang-en="Services">Servicios</span>
+			<span class="title-text" data-lang-es="Servicios" data-lang-en="Services" data-lang-it="Servizi">Servicios</span>
 		</h2>
-		<p class="services-intro" data-lang-es="Paquetes claros, sin sorpresas. Elige el que mejor se adapte a tu negocio." data-lang-en="Clear packages, no surprises. Choose the one that fits your business best.">
+		<p class="services-intro" data-lang-es="Paquetes claros, sin sorpresas. Elige el que mejor se adapte a tu negocio." data-lang-en="Clear packages, no surprises. Choose the one that fits your business best." data-lang-it="Pacchetti chiari, senza sorprese. Scegli quello più adatto alla tua attività.">
 			Paquetes claros, sin sorpresas. Elige el que mejor se adapte a tu negocio.
 		</p>
 
@@ -94,23 +125,23 @@ const packages = [
 			{packages.map((pkg) => (
 				<div class:list={['package-card', { featured: pkg.featured }]}>
 					{pkg.featured && (
-						<div class="featured-badge" data-lang-es="Más elegido" data-lang-en="Most popular">Más elegido</div>
+						<div class="featured-badge" data-lang-es="Más elegido" data-lang-en="Most popular" data-lang-it="Più scelto">Más elegido</div>
 					)}
-					<h3 class="package-name" data-lang-es={pkg.nameEs} data-lang-en={pkg.nameEn}>{pkg.nameEs}</h3>
-					<p class="package-desc" data-lang-es={pkg.descEs} data-lang-en={pkg.descEn}>{pkg.descEs}</p>
+					<h3 class="package-name" data-lang-es={pkg.nameEs} data-lang-en={pkg.nameEn} data-lang-it={pkg.nameIt}>{pkg.nameEs}</h3>
+					<p class="package-desc" data-lang-es={pkg.descEs} data-lang-en={pkg.descEn} data-lang-it={pkg.descIt}>{pkg.descEs}</p>
 					<div class="package-price">
 						<span class="price-amount">{pkg.price}</span>
-						<span class="price-period" data-lang-es={pkg.periodEs} data-lang-en={pkg.periodEn}>{pkg.periodEs}</span>
+						<span class="price-period" data-lang-es={pkg.periodEs} data-lang-en={pkg.periodEn} data-lang-it={pkg.periodIt}>{pkg.periodEs}</span>
 					</div>
 					<ul class="package-features">
 						{pkg.featuresEs.map((featEs, i) => (
-							<li data-lang-es={featEs} data-lang-en={pkg.featuresEn[i]}>
+							<li data-lang-es={featEs} data-lang-en={pkg.featuresEn[i]} data-lang-it={pkg.featuresIt[i]}>
 								<span class="check">✓</span> {featEs}
 							</li>
 						))}
 					</ul>
 					<div class="btn-3d-wrapper">
-						<a href="#contact" class="gamer-btn-3d package-cta" data-lang-es="Solicitar Presupuesto" data-lang-en="Request a Quote">
+						<a href="#contact" class="gamer-btn-3d package-cta" data-lang-es="Solicitar Presupuesto" data-lang-en="Request a Quote" data-lang-it="Richiedi un preventivo">
 							<span class="btn-3d-shadow"></span>
 							<span class="btn-3d-edge"></span>
 							<span class="btn-3d-front">

@@ -5,6 +5,8 @@ const projects = [
         titleEn: 'Duck IT Tech New',
         descriptionEs: 'Información sobre noticias, tecnología y mundo de los Videojuegos',
         descriptionEn: 'Website for news, technology, and the world of video games',
+        titleIt: 'Duck IT Tech New',
+        descriptionIt: 'Notizie, tecnologia e mondo dei videogiochi',
         image: '/newstecnodemo.png',
         tech: ['JavaScript', 'Node.js', 'Pug'],
         link: 'https://pug-springtail-l92a.squarespace.com/' 
@@ -14,6 +16,8 @@ const projects = [
         titleEn: 'Vineria Restaurant Website',
         descriptionEs: 'Sitio Web de Vineria Restaurant, con menú, reservaciones y galería de fotos',
         descriptionEn: 'Vineria Restaurant website, featuring a menu, reservations, and a photo gallery',
+        titleIt: 'Sito Vineria Restaurant',
+        descriptionIt: 'Sito web di Vineria Restaurant, con menu, prenotazioni e galleria fotografica',
         image: '/vineriademo.png',
         tech: ['TypeScript', 'React', 'JavaScript'],
         link: 'https://lavineriadisalnitro.com'
@@ -23,6 +27,8 @@ const projects = [
         titleEn: 'ILDA Wine Cellar Website',
         descriptionEs: 'Sitio web de la cantina de vinos ILDA, con catálogo de vinos, galeria de fotos y vinos destacados',
         descriptionEn: 'ILDA Wine Shop website, featuring a wine catalogue, photo gallery and featured winess',
+        titleIt: 'Sito Cantina ILDA',
+        descriptionIt: 'Sito web della cantina ILDA, con catalogo dei vini, galleria fotografica e vini in evidenza',
         image: '/ildavini.png',
         tech: ['Astro', 'CSS', 'JavaScript'],
         link: 'https://ildavini.com' 
@@ -31,9 +37,9 @@ const projects = [
 ---
 <section id="projects">
     <div class="container">
-        <h2 class="section-title" data-lang-es="03. Proyectos Destacados" data-lang-en="03. Featured Projects">
+        <h2 class="section-title" data-lang-es="03. Proyectos Destacados" data-lang-en="03. Featured Projects" data-lang-it="03. Progetti in evidenza">
             <span class="title-number">03.</span>
-            <span class="title-text" data-lang-es="Proyectos Destacados" data-lang-en="Featured Projects">Proyectos Destacados</span>
+            <span class="title-text" data-lang-es="Proyectos Destacados" data-lang-en="Featured Projects" data-lang-it="Progetti in evidenza">Proyectos Destacados</span>
         </h2>
         <div class="carousel-container">
             <div class="carousel" id="carousel">
@@ -44,8 +50,8 @@ const projects = [
                             <div class="project-overlay"></div>
                         </div>
                         <div class="project-content">
-                            <h3 class="project-title" data-lang-es={project.titleEs} data-lang-en={project.titleEn}>{project.titleEs}</h3>
-                            <p class="project-description" data-lang-es={project.descriptionEs} data-lang-en={project.descriptionEn}>{project.descriptionEs}</p>
+                            <h3 class="project-title" data-lang-es={project.titleEs} data-lang-en={project.titleEn} data-lang-it={project.titleIt}>{project.titleEs}</h3>
+                            <p class="project-description" data-lang-es={project.descriptionEs} data-lang-en={project.descriptionEn} data-lang-it={project.descriptionIt}>{project.descriptionEs}</p>
                             <div class="project-tech">
                                 {project.tech.map((tech) => (
                                     <span class="tech-badge">{tech}</span>
@@ -53,7 +59,7 @@ const projects = [
                             </div>
                             
                             <div class="btn-3d-wrapper">
-                                <a href={project.link} target="_blank" class="gamer-btn-3d project-link" data-lang-es="Ver Proyecto" data-lang-en="View Project">
+                                <a href={project.link} target="_blank" class="gamer-btn-3d project-link" data-lang-es="Ver Proyecto" data-lang-en="View Project" data-lang-it="Vedi progetto">
                                     <span class="btn-3d-shadow"></span>
                                     <span class="btn-3d-edge"></span>
                                     <span class="btn-3d-front">

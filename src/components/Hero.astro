@@ -14,7 +14,7 @@
 		</div>
 		<div class="subtitle-wrapper">
 			<p class="subtitle" id="subtitle-text">
-				<span class="typed-text" data-lang-es="Creando experiencias digitales" data-lang-en="Creating digital experiences">Creando experiencias digitales</span>
+				<span class="typed-text" data-lang-es="Creando experiencias digitales" data-lang-en="Creating digital experiences" data-lang-it="Creo esperienze digitali">Creando experiencias digitales</span>
 				</span>
 			</p>
 		</div>
@@ -45,8 +45,8 @@
 		</div>
 
 		<div class="cta-buttons">
-			<a href="#projects" class="btn btn-primary" data-lang-es="Ver Proyectos" data-lang-en="View Projects">Ver Proyectos</a>
-			<a href="#contact" class="btn btn-secondary" data-lang-es="Contacto" data-lang-en="Contact">Contacto</a>
+			<a href="#projects" class="btn btn-primary" data-lang-es="Ver Proyectos" data-lang-en="View Projects" data-lang-it="Vedi progetti">Ver Proyectos</a>
+			<a href="#contact" class="btn btn-secondary" data-lang-es="Contacto" data-lang-en="Contact" data-lang-it="Contatti">Contacto</a>
 		</div>
 	</div>
 </section>
@@ -324,12 +324,12 @@
 	const profiles = [
 		{
 			title: 'WEB DEVELOPER',
-			subtitle: { es: 'Creando experiencias digitales', en: 'Creating digital experiences' },
+			subtitle: { es: 'Creando experiencias digitales', en: 'Creating digital experiences', it: 'Creo esperienze digitali' },
 			tagsId: 'tags-dev'
 		},
 		{
 			title: 'SENIOR IT SUPPORT',
-			subtitle: { es: 'Experiencia en Infraestructura y Sistemas', en: 'Infrastructure and Systems Expertise' },
+			subtitle: { es: 'Experiencia en Infraestructura y Sistemas', en: 'Infrastructure and Systems Expertise', it: 'Esperienza in infrastrutture e sistemi' },
 			tagsId: 'tags-it'
 		}
 	];
@@ -373,6 +373,7 @@
 			titleElement.textContent = nextProfile.title;
 			subtitleText.setAttribute('data-lang-es', nextProfile.subtitle.es);
 			subtitleText.setAttribute('data-lang-en', nextProfile.subtitle.en);
+			subtitleText.setAttribute('data-lang-it', nextProfile.subtitle.it);
 
 			document.getElementById(nextProfile.tagsId)?.classList.add('active');
 
