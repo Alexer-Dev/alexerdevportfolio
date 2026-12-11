@@ -119,6 +119,12 @@
 <script>
 	const LANGS = ['es', 'en', 'it'];
 	const NAMES: Record<string, string> = { es: 'español', en: 'english', it: 'italiano' };
+	// Título y descripción de la pestaña según el idioma (el HTML inicial sigue en inglés para buscadores)
+	const META: Record<string, { title: string; desc: string }> = {
+		es: { title: 'Alexer Dev | Desarrollador Frontend y Soporte IT Senior', desc: 'Desarrollador frontend (React, Next.js, Astro, TypeScript) con más de 10 años en soporte IT y administración de sistemas. Disponible para proyectos freelance. Desde Italia.' },
+		en: { title: 'Alexer Dev | Frontend Developer & Senior IT Support', desc: 'Frontend Developer specialized in React, Next.js, Astro and TypeScript. 10+ years in IT Support & Systems Administration. Available for freelance projects. Based in Italy.' },
+		it: { title: 'Alexer Dev | Sviluppatore Frontend e Supporto IT Senior', desc: 'Sviluppatore frontend (React, Next.js, Astro, TypeScript) con oltre 10 anni di esperienza in supporto IT e amministrazione di sistemi. Disponibile per progetti freelance. Basato in Italia.' }
+	};
 	const GLYPHS = '{}[]<>/\;=+*#&%$0123456789';
 	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const rnd = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
@@ -188,6 +194,12 @@
 			});
 
 			document.documentElement.setAttribute('data-lang', lang);
+
+			const m = META[lang];
+			if (m) {
+				document.title = m.title;
+				document.querySelector('meta[name="description"]')?.setAttribute('content', m.desc);
+			}
 		}
 
 		// Línea de terminal que se "escribe" bajo el selector

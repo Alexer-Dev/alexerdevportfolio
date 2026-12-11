@@ -1,541 +1,422 @@
 ---
+// Para añadir un proyecto nuevo: copia un objeto de la lista, cambia sus datos y listo.
+//  - category: 'web' (webs de clientes) | 'app' (aplicaciones) | 'portfolio' (portfolios de otras personas)
+//  - image:    archivo dentro de /public (mejor en .webp, ~1200px de ancho)
+//  - link:     opcional. Si no hay enlace (o aún no está publicado), no se muestra el botón.
+//  - color:    color de acento de la tarjeta
 const projects = [
-    {
-        titleEs: 'Duck IT Tech New',
-        titleEn: 'Duck IT Tech New',
-        descriptionEs: 'Información sobre noticias, tecnología y mundo de los Videojuegos',
-        descriptionEn: 'Website for news, technology, and the world of video games',
-        titleIt: 'Duck IT Tech New',
-        descriptionIt: 'Notizie, tecnologia e mondo dei videogiochi',
-        image: '/newstecnodemo.png',
-        tech: ['JavaScript', 'Node.js', 'Pug'],
-        link: 'https://pug-springtail-l92a.squarespace.com/' 
-    },
-    {
-        titleEs: 'Vineria Restaurant Web',
-        titleEn: 'Vineria Restaurant Website',
-        descriptionEs: 'Sitio Web de Vineria Restaurant, con menú, reservaciones y galería de fotos',
-        descriptionEn: 'Vineria Restaurant website, featuring a menu, reservations, and a photo gallery',
-        titleIt: 'Sito Vineria Restaurant',
-        descriptionIt: 'Sito web di Vineria Restaurant, con menu, prenotazioni e galleria fotografica',
-        image: '/vineriademo.png',
-        tech: ['TypeScript', 'React', 'JavaScript'],
-        link: 'https://lavineriadisalnitro.com'
-    },
-    {
-        titleEs: 'Cantina de vinos ILDA',
-        titleEn: 'ILDA Wine Cellar Website',
-        descriptionEs: 'Sitio web de la cantina de vinos ILDA, con catálogo de vinos, galeria de fotos y vinos destacados',
-        descriptionEn: 'ILDA Wine Shop website, featuring a wine catalogue, photo gallery and featured winess',
-        titleIt: 'Sito Cantina ILDA',
-        descriptionIt: 'Sito web della cantina ILDA, con catalogo dei vini, galleria fotografica e vini in evidenza',
-        image: '/ildavini.png',
-        tech: ['Astro', 'CSS', 'JavaScript'],
-        link: 'https://ildavini.com' 
-    }
+	{
+		category: 'web',
+		color: '#00f0ff',
+		image: '/ildavini.webp',
+		title: { es: 'Cantina de vinos ILDA', en: 'ILDA Wine Cellar Website', it: 'Sito Cantina ILDA' },
+		desc: {
+			es: 'Sitio web de la cantina de vinos ILDA, con catálogo de vinos, galería de fotos y vinos destacados.',
+			en: 'ILDA wine cellar website, featuring a wine catalogue, photo gallery and featured wines.',
+			it: 'Sito web della cantina ILDA, con catalogo dei vini, galleria fotografica e vini in evidenza.'
+		},
+		tech: ['Astro', 'CSS', 'JavaScript'],
+		link: 'https://ildavini.com'
+	},
+	{
+		category: 'web',
+		color: '#00ff88',
+		image: '/vineriademo.webp',
+		title: { es: 'Vineria Restaurant Web', en: 'Vineria Restaurant Website', it: 'Sito Vineria Restaurant' },
+		desc: {
+			es: 'Sitio web de Vineria Restaurant, con menú, reservaciones y galería de fotos.',
+			en: 'Vineria Restaurant website, featuring a menu, reservations, and a photo gallery.',
+			it: 'Sito web di Vineria Restaurant, con menu, prenotazioni e galleria fotografica.'
+		},
+		tech: ['TypeScript', 'React', 'JavaScript'],
+		link: 'https://lavineriadisalnitro.com'
+	},
+	{
+		category: 'web',
+		color: '#ff6b00',
+		image: '/newstecnodemo.webp',
+		title: { es: 'Duck IT Tech News', en: 'Duck IT Tech News', it: 'Duck IT Tech News' },
+		desc: {
+			es: 'Información sobre noticias, tecnología y mundo de los videojuegos.',
+			en: 'Website for news, technology, and the world of video games.',
+			it: 'Notizie, tecnologia e mondo dei videogiochi.'
+		},
+		tech: ['JavaScript', 'Node.js', 'Pug'],
+		link: 'https://pug-springtail-l92a.squarespace.com/'
+	}
 ];
+
+const categoryLabels = {
+	web: { es: 'Webs de clientes', en: 'Client websites', it: 'Siti per clienti' },
+	app: { es: 'Apps', en: 'Apps', it: 'App' },
+	portfolio: { es: 'Portfolios', en: 'Portfolios', it: 'Portfolio' }
+};
+
+// Los filtros solo aparecen cuando hay más de una categoría
+const categories = [...new Set(projects.map((p) => p.category))];
 ---
+
 <section id="projects">
-    <div class="container">
-        <h2 class="section-title" data-lang-es="03. Proyectos Destacados" data-lang-en="03. Featured Projects" data-lang-it="03. Progetti in evidenza">
-            <span class="title-number">03.</span>
-            <span class="title-text" data-lang-es="Proyectos Destacados" data-lang-en="Featured Projects" data-lang-it="Progetti in evidenza">Proyectos Destacados</span>
-        </h2>
-        <div class="carousel-container">
-            <div class="carousel" id="carousel">
-                {projects.map((project, index) => (
-                    <div class="project-card" data-index={index}>
-                        <div class="project-image-wrapper">
-                            <img src={project.image} alt={project.titleEs} class="project-image" />
-                            <div class="project-overlay"></div>
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-title" data-lang-es={project.titleEs} data-lang-en={project.titleEn} data-lang-it={project.titleIt}>{project.titleEs}</h3>
-                            <p class="project-description" data-lang-es={project.descriptionEs} data-lang-en={project.descriptionEn} data-lang-it={project.descriptionIt}>{project.descriptionEs}</p>
-                            <div class="project-tech">
-                                {project.tech.map((tech) => (
-                                    <span class="tech-badge">{tech}</span>
-                                ))}
-                            </div>
-                            
-                            <div class="btn-3d-wrapper">
-                                <a href={project.link} target="_blank" class="gamer-btn-3d project-link" data-lang-es="Ver Proyecto" data-lang-en="View Project" data-lang-it="Vedi progetto">
-                                    <span class="btn-3d-shadow"></span>
-                                    <span class="btn-3d-edge"></span>
-                                    <span class="btn-3d-front">
-                                        <span class="btn-3d-text">Ver Proyecto</span>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-3d-arrow">
-                                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                                        </svg>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>              
-                    </div>
-                ))}
-            </div> 
-        </div> 
-        <div class="carousel-controls">
-            <button class="carousel-btn prev" id="prevBtn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M15 18l-6-6 6-6"/>
-                </svg>
-            </button>
-            <div class="carousel-dots" id="carouselDots">
-                {projects.map((_, index) => (
-                    <button class="dot" data-index={index}></button>
-                ))}
-            </div>
-            <button class="carousel-btn next" id="nextBtn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M9 18l6-6-6-6"/>
-                </svg>
-            </button>
-        </div>
-    </div>
+	<div class="container">
+		<h2 class="section-title" data-lang-es="03. Proyectos Destacados" data-lang-en="03. Featured Projects" data-lang-it="03. Progetti in evidenza">
+			<span class="title-number">03.</span>
+			<span class="title-text" data-lang-es="Proyectos Destacados" data-lang-en="Featured Projects" data-lang-it="Progetti in evidenza">Proyectos Destacados</span>
+		</h2>
+
+		{categories.length > 1 && (
+			<div class="pj-filters" role="group" aria-label="Filtrar proyectos">
+				<button class="pj-chip" data-filter="all" aria-pressed="true" data-lang-es="Todos" data-lang-en="All" data-lang-it="Tutti">Todos</button>
+				{categories.map((c) => (
+					<button class="pj-chip" data-filter={c} aria-pressed="false" data-lang-es={categoryLabels[c].es} data-lang-en={categoryLabels[c].en} data-lang-it={categoryLabels[c].it}>{categoryLabels[c].es}</button>
+				))}
+			</div>
+		)}
+
+		<div class="pj-grid" id="pj-grid">
+			{projects.map((p) => (
+				<article class="pj-card" data-category={p.category} style={`--pj-color: ${p.color}`}>
+					<div class="pj-image">
+						<img src={p.image} alt={p.title.es} loading="lazy" decoding="async" />
+						<span class="pj-tag" data-lang-es={categoryLabels[p.category].es} data-lang-en={categoryLabels[p.category].en} data-lang-it={categoryLabels[p.category].it}>{categoryLabels[p.category].es}</span>
+					</div>
+					<div class="pj-content">
+						<h3 class="pj-title" data-lang-es={p.title.es} data-lang-en={p.title.en} data-lang-it={p.title.it}>{p.title.es}</h3>
+						<p class="pj-desc" data-lang-es={p.desc.es} data-lang-en={p.desc.en} data-lang-it={p.desc.it}>{p.desc.es}</p>
+						<div class="pj-tech">
+							{p.tech.map((t) => <span class="pj-badge">{t}</span>)}
+						</div>
+						{p.link && (
+							<div class="pj-action">
+								<a href={p.link} target="_blank" rel="noopener noreferrer" class="pj-btn">
+									<span class="pj-btn-shadow"></span>
+									<span class="pj-btn-edge"></span>
+									<span class="pj-btn-front">
+										<span class="pj-btn-text" data-lang-es="Ver Proyecto" data-lang-en="View Project" data-lang-it="Vedi progetto">Ver Proyecto</span>
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+											<path d="M7 17L17 7M17 7H7M17 7V17" />
+										</svg>
+									</span>
+								</a>
+							</div>
+						)}
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
 </section>
 
-<script>
-    const carousel = document.getElementById('carousel');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const dots = document.querySelectorAll('.dot');
-    const cards = document.querySelectorAll('.project-card');
-
-    let currentIndex = 0;
-    const totalCards = cards.length;
-
-    function updateCarousel() {
-        cards.forEach((card, index) => {
-            card.classList.remove('active', 'prev', 'next');
-
-            if (index === currentIndex) {
-                card.classList.add('active');
-            } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
-                card.classList.add('prev');
-            } else if (index === (currentIndex + 1) % totalCards) {
-                card.classList.add('next');
-            }
-        });
-
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
-        });
-    }
-
-    function nextSlide() {
-        currentIndex = (currentIndex + 1) % totalCards;
-        updateCarousel();
-    }
-
-    function prevSlide() {
-        currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-        updateCarousel();
-    }
-
-    nextBtn?.addEventListener('click', nextSlide);
-    prevBtn?.addEventListener('click', prevSlide);
-
-    dots.forEach((dot) => {
-        dot.addEventListener('click', (e) => {
-            const target = e.target as HTMLElement;
-            currentIndex = parseInt(target.dataset.index || '0');
-            updateCarousel();
-        });
-    });
-
-    updateCarousel();
-
-    setInterval(nextSlide, 5000);
-
-    function updateTranslations() {
-        const currentLang = document.documentElement.getAttribute('data-lang') || 'es';
-        const elements = document.querySelectorAll('[data-lang-es][data-lang-en]');
-
-        elements.forEach((el) => {
-            const key = `data-lang-${currentLang}`;
-            const text = el.getAttribute(key);
-            if (text) {
-                if (el.classList.contains('title-text')) {
-                    el.textContent = text.split('. ')[1] || text;
-                } else if (el.classList.contains('project-link')) {
-                    // Adaptación para que no rompa las capas internas ni el SVG del botón 3D
-                    const textSpan = el.querySelector('.btn-3d-text');
-                    if (textSpan) {
-                        textSpan.textContent = text;
-                    } else {
-                        el.textContent = text;
-                    }
-                } else {
-                    el.textContent = text;
-                }
-            }
-        });
-    }
-
-    updateTranslations();
-
-    const observer = new MutationObserver(() => {
-        updateTranslations();
-    });
-
-    observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-lang']
-    });
-</script>
-
 <style>
-    #projects {
-        min-height: 100vh;
-        padding: 4rem 2rem;
-        display: flex;
-        align-items: center;
-    }
+	#projects {
+		min-height: 100vh;
+		padding: 4rem 2rem;
+		display: flex;
+		align-items: center;
+	}
 
-    .container {
-        max-width: 1400px;
-        margin: 0 auto;
-        width: 100%;
-    }
+	.container {
+		max-width: 1300px;
+		margin: 0 auto;
+		width: 100%;
+	}
 
-    .section-title {
-        font-size: clamp(2rem, 5vw, 3rem);
-        color: var(--color-text);
-        margin-bottom: 4rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-    }
+	.section-title {
+		font-size: clamp(2rem, 5vw, 3rem);
+		color: var(--color-text);
+		margin-bottom: 3rem;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
 
-    .title-number {
-        font-size: 1.5rem;
-        color: var(--color-primary);
-        font-family: var(--font-heading);
-    }
+	.title-number {
+		font-size: 1.5rem;
+		color: var(--color-primary);
+		font-family: var(--font-heading);
+	}
 
-    .section-title::after {
-        content: '';
-        flex: 1;
-        height: 2px;
-        background: linear-gradient(to right, var(--color-primary), transparent);
-        margin-left: 2rem;
-    }
+	.section-title::after {
+		content: '';
+		flex: 1;
+		height: 2px;
+		background: linear-gradient(to right, var(--color-primary), transparent);
+		margin-left: 2rem;
+	}
 
-    .carousel-container {
-        position: relative;
-        width: 100%;
-        overflow: visible;
-    }
+	/* filtros */
+	.pj-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin: -1.5rem 0 2.5rem;
+	}
 
-    .carousel {
-        position: relative;
-        height: 600px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        perspective: 1000px;
-    }
+	.pj-chip {
+		font: 600 0.8rem var(--font-heading);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		padding: 0.55rem 1.2rem;
+		background: rgba(20, 27, 58, 0.5);
+		border: 1px solid rgba(0, 240, 255, 0.25);
+		border-radius: 999px;
+		color: var(--color-text-muted);
+		cursor: pointer;
+		transition: all 0.25s ease;
+	}
 
-    .project-card {
-        position: absolute;
-        width: 400px;
-        height: 550px;
-        background: rgba(20, 27, 58, 0.8);
-        border: 2px solid var(--project-color);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        opacity: 0;
-        transform: translateX(0) scale(0.8) rotateY(0deg);
-        pointer-events: none;
-        backdrop-filter: blur(10px);
-    }
+	.pj-chip:hover {
+		color: var(--color-primary);
+		border-color: var(--color-primary);
+	}
 
-    .project-card.active {
-        opacity: 1;
-        transform: translateX(0) scale(1) rotateY(0deg);
-        z-index: 3;
-        pointer-events: all;
-        box-shadow:
-            0 20px 60px rgba(0, 0, 0, 0.5),
-            0 0 40px var(--project-color);
-    }
+	.pj-chip[aria-pressed='true'] {
+		background: rgba(0, 240, 255, 0.15);
+		border-color: var(--color-primary);
+		color: var(--color-primary);
+		box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+	}
 
-    .project-card.prev {
-        opacity: 0.5;
-        transform: translateX(-450px) scale(0.85) rotateY(25deg);
-        z-index: 2;
-        filter: brightness(0.7);
-    }
+	.pj-chip:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
+	}
 
-    .project-card.next {
-        opacity: 0.5;
-        transform: translateX(450px) scale(0.85) rotateY(-25deg);
-        z-index: 2;
-        filter: brightness(0.7);
-    }
+	/* cuadrícula */
+	.pj-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+		gap: 2rem;
+	}
 
-    .project-image-wrapper {
-        position: relative;
-        width: 100%;
-        height: 250px;
-        overflow: hidden;
-    }
+	.pj-card {
+		display: flex;
+		flex-direction: column;
+		background: rgba(20, 27, 58, 0.7);
+		border: 2px solid color-mix(in srgb, var(--pj-color) 35%, transparent);
+		border-radius: 20px;
+		overflow: hidden;
+		backdrop-filter: blur(10px);
+		transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+	}
 
-    .project-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s ease;
-    }
+	.pj-card:hover {
+		transform: translateY(-6px);
+		border-color: var(--pj-color);
+		box-shadow: 0 15px 40px color-mix(in srgb, var(--pj-color) 25%, transparent);
+	}
 
-    .project-card:hover .project-image {
-        transform: scale(1.1);
-    }
+	.pj-card.is-hidden {
+		display: none;
+	}
 
-    .project-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, transparent 0%, rgba(10, 14, 39, 0.9) 100%);
-    }
+	.pj-card.pj-show {
+		animation: pjShow 0.4s ease both;
+	}
 
-    .project-content {
-        padding: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        height: calc(550px - 250px); /* Ajuste dinámico para obligar al botón a irse abajo */
-    }
+	@keyframes pjShow {
+		from { opacity: 0; transform: translateY(12px); }
+		to { opacity: 1; transform: none; }
+	}
 
-    .project-title {
-        font-size: 1.8rem;
-        font-family: var(--font-heading);
-        color: var(--color-text);
-        margin: 0;
-    }
+	.pj-image {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: #0a0e27;
+	}
 
-    .project-description {
-        color: var(--color-text-muted);
-        line-height: 1.6;
-        font-size: 1rem;
-    }
+	.pj-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		display: block;
+		transition: transform 0.6s ease;
+	}
 
-    .project-tech {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
+	.pj-card:hover .pj-image img {
+		transform: scale(1.06);
+	}
 
-    .tech-badge {
-        padding: 0.4rem 1rem;
-        background: rgba(0, 240, 255, 0.1);
-        border: 1px solid var(--project-color);
-        border-radius: 20px;
-        font-size: 0.85rem;
-        color: var(--project-color);
-        font-family: var(--font-heading);
-    }
+	.pj-image::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to bottom, transparent 50%, rgba(10, 14, 39, 0.85) 100%);
+		pointer-events: none;
+	}
 
-    /* --- NUEVOS ESTILOS ARQUITECTURA DEL BOTÓN GAMER 3D --- */
-    
-    .btn-3d-wrapper {
-        margin-top: auto; /* Empuja el botón al final de la tarjeta de forma consistente */
-        display: flex;
-        justify-content: flex-start;
-    }
+	.pj-tag {
+		position: absolute;
+		top: 0.9rem;
+		left: 0.9rem;
+		z-index: 1;
+		font: 600 0.7rem var(--font-heading);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		padding: 0.3rem 0.7rem;
+		border-radius: 6px;
+		background: rgba(10, 14, 39, 0.85);
+		border: 1px solid var(--pj-color);
+		color: var(--pj-color);
+	}
 
-    .gamer-btn-3d {
-        position: relative;
-        display: inline-block;
-        background: transparent;
-        padding: 0;
-        cursor: pointer;
-        user-select: none;
-        text-decoration: none;
-    }
+	.pj-content {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.6rem;
+		flex: 1;
+	}
 
-    /* Sombra proyectada difuminada */
-    .btn-3d-shadow {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-        background: rgba(0, 0, 0, 0.5);
-        will-change: transform;
-        transform: translateY(4px);
-        transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
-        filter: blur(2px);
-    }
+	.pj-title {
+		font-size: 1.3rem;
+		line-height: 1.25;
+		color: var(--color-text);
+	}
 
-    /* Borde / Extrusión 3D basada en el color dinámico del proyecto */
-    .btn-3d-edge {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-        background: linear-gradient(
-            to left,
-            rgba(0, 0, 0, 0.4) 0%,
-            transparent 15%,
-            transparent 85%,
-            rgba(0, 0, 0, 0.4) 100%
-        ), var(--project-color);
-        filter: brightness(0.6); /* Oscurece el color original para simular el canto del botón */
-    }
+	.pj-desc {
+		color: var(--color-text-muted);
+		line-height: 1.6;
+		font-size: 0.97rem;
+	}
 
-    /* Cara frontal del botón */
-    .btn-3d-front {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.6rem 1.3rem;
-        border-radius: 8px;
-        background: #0f172a; /* Fondo oscuro integrado al portafolio */
-        color: var(--project-color); /* Texto del color del proyecto */
-        border: 2px solid var(--project-color);
-        font-weight: 600;
-        font-size: 0.9rem;
-        font-family: var(--font-heading);
-        will-change: transform;
-        transform: translateY(-5px); /* Altura inicial 3D */
-        transition: transform 600ms cubic-bezier(.3, .7, .4, 1), background 300ms, color 300ms;
-    }
+	.pj-tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
 
-    .btn-3d-arrow {
-        transition: transform 250ms ease;
-    }
+	.pj-badge {
+		padding: 0.3rem 0.85rem;
+		background: rgba(0, 240, 255, 0.08);
+		border: 1px solid color-mix(in srgb, var(--pj-color) 60%, transparent);
+		border-radius: 20px;
+		font-size: 0.78rem;
+		color: var(--pj-color);
+		font-family: var(--font-heading);
+	}
 
-    /* --- ANIMACIONES E INTERACCIONES --- */
+	/* botón 3D (el mismo estilo del resto del sitio) */
+	.pj-action {
+		margin-top: auto;
+		padding-top: 0.6rem;
+	}
 
-    /* Hover */
-    .gamer-btn-3d:hover .btn-3d-front {
-        transform: translateY(-7px); /* Se eleva un poquito más */
-        background: var(--project-color); /* Se rellena con el color del proyecto */
-        color: #0a0e27; /* Texto oscuro para legibilidad sobre fondo brillante */
-    }
+	.pj-btn {
+		position: relative;
+		display: inline-block;
+		text-decoration: none;
+		user-select: none;
+	}
 
-    .gamer-btn-3d:hover .btn-3d-arrow {
-        transform: translate(2px, -2px); /* Desplazamiento diagonal de la flecha */
-    }
+	.pj-btn-shadow,
+	.pj-btn-edge {
+		position: absolute;
+		inset: 0;
+		border-radius: 8px;
+	}
 
-    .gamer-btn-3d:hover .btn-3d-shadow {
-        transform: translateY(6px);
-    }
+	.pj-btn-shadow {
+		background: rgba(0, 0, 0, 0.5);
+		transform: translateY(4px);
+		filter: blur(2px);
+		transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+	}
 
-    /* Efecto de Click Mecánico */
-    .gamer-btn-3d:active .btn-3d-front {
-        transform: translateY(-1px); /* Se hunde casi por completo */
-        transition: transform 34ms;
-    }
+	.pj-btn-edge {
+		background: var(--pj-color);
+		filter: brightness(0.6);
+	}
 
-    .gamer-btn-3d:active .btn-3d-shadow {
-        transform: translateY(1px);
-        transition: transform 34ms;
-    }
+	.pj-btn-front {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.6rem 1.3rem;
+		border-radius: 8px;
+		background: #0f172a;
+		color: var(--pj-color);
+		border: 2px solid var(--pj-color);
+		font: 600 0.9rem var(--font-heading);
+		transform: translateY(-5px);
+		transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1), background 300ms, color 300ms;
+	}
 
-    /* --- FIN DEL BOTÓN GAMER --- */
+	.pj-btn-front svg {
+		transition: transform 250ms ease;
+	}
 
-    .carousel-controls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-        margin-top: 3rem;
-    }
+	.pj-btn:hover .pj-btn-front {
+		transform: translateY(-7px);
+		background: var(--pj-color);
+		color: #0a0e27;
+	}
 
-    .carousel-btn {
-        width: 50px;
-        height: 50px;
-        border: 2px solid var(--color-primary);
-        background: rgba(0, 240, 255, 0.1);
-        color: var(--color-primary);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
+	.pj-btn:hover .pj-btn-front svg {
+		transform: translate(2px, -2px);
+	}
 
-    .carousel-btn:hover {
-        background: var(--color-primary);
-        color: var(--color-bg);
-        transform: scale(1.1);
-        box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
-    }
+	.pj-btn:hover .pj-btn-shadow {
+		transform: translateY(6px);
+	}
 
-    .carousel-dots {
-        display: flex;
-        gap: 1rem;
-    }
+	.pj-btn:active .pj-btn-front {
+		transform: translateY(-1px);
+		transition: transform 34ms;
+	}
 
-    .dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: rgba(0, 240, 255, 0.3);
-        border: 2px solid var(--color-primary);
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
+	.pj-btn:focus-visible {
+		outline: 2px solid var(--pj-color);
+		outline-offset: 4px;
+		border-radius: 8px;
+	}
 
-    .dot.active {
-        background: var(--color-primary);
-        box-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
-        transform: scale(1.3);
-    }
+	@media (max-width: 968px) {
+		#projects {
+			padding: 6rem 1.5rem 4rem;
+		}
+	}
 
-    @media (max-width: 1200px) {
-        .carousel {
-            height: 550px;
-        }
-
-        .project-card {
-            width: 350px;
-            height: 500px;
-        }
-
-        .project-card.prev,
-        .project-card.next {
-            transform: translateX(-200px) scale(0.75);
-        }
-
-        .project-card.next {
-            transform: translateX(200px) scale(0.75);
-        }
-    }
-
-    @media (max-width: 768px) {
-        #projects {
-            padding: 6rem 1rem;
-        }
-
-        .carousel {
-            height: 600px;
-        }
-
-        .project-card {
-            width: 90%;
-            max-width: 350px;
-        }
-
-        .project-card.prev,
-        .project-card.next {
-            opacity: 0;
-            transform: translateX(-100%) scale(0.5);
-        }
-
-        .project-card.next {
-            transform: translateX(100%) scale(0.5);
-        }
-    }
+	@media (prefers-reduced-motion: reduce) {
+		.pj-card.pj-show {
+			animation: none;
+		}
+	}
 </style>
+
+<script>
+	const grid = document.getElementById('pj-grid');
+	const chips = document.querySelectorAll<HTMLButtonElement>('.pj-chip');
+
+	chips.forEach((chip) => {
+		chip.addEventListener('click', () => {
+			const f = chip.dataset.filter || 'all';
+			chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+			grid?.querySelectorAll<HTMLElement>('.pj-card').forEach((card) => {
+				const visible = f === 'all' || card.dataset.category === f;
+				card.classList.toggle('is-hidden', !visible);
+				card.classList.remove('pj-show');
+				if (visible) {
+					void card.offsetWidth;
+					card.classList.add('pj-show');
+				}
+			});
+		});
+	});
+
+	// Traducción de esta sección (misma señal que el resto del sitio: data-lang en <html>)
+	function updateProjectsText() {
+		const lang = document.documentElement.getAttribute('data-lang') || 'es';
+		document.querySelectorAll<HTMLElement>('#projects [data-lang-es]:not(.section-title):not(.title-text)').forEach((el) => {
+			const text = el.getAttribute(`data-lang-${lang}`);
+			if (text) el.textContent = text;
+		});
+	}
+	updateProjectsText();
+	new MutationObserver(updateProjectsText).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['data-lang']
+	});
+</script>
