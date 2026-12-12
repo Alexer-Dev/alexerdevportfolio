@@ -4,7 +4,25 @@
 ---
 
 <section id="journey" class="jv-viaje" aria-label="Recorrido">
+	<!-- Lanzador: el recorrido NO arranca solo; empieza cuando la persona pulsa el botón -->
+	<div class="jv-launcher" id="jv-launcher">
+		<canvas class="jv-rain" id="jv-rain" aria-hidden="true"></canvas>
+		<div class="jv-lbox">
+			<div class="jv-win jv-lwin">
+				<div class="jv-winbar"><i></i><i></i><i></i><span>recorrido.sh</span></div>
+				<div class="jv-body jv-lterm"><pre id="jv-term" aria-hidden="true"></pre></div>
+			</div>
+			<h2 id="jv-ltitle"></h2>
+			<p id="jv-lsub"></p>
+			<button type="button" class="jv-go" id="jv-go" aria-expanded="false" aria-controls="jv-escena">
+				<span class="jv-prompt" aria-hidden="true">$</span><span id="jv-gotxt"></span><span class="jv-caret" aria-hidden="true"></span>
+			</button>
+			<small id="jv-lhint"></small>
+		</div>
+	</div>
+
 	<div class="jv-escena" id="jv-escena">
+		<button type="button" class="jv-exit" id="jv-exit"></button>
 		<div class="jv-fondo" id="jv-fondo"></div>
 		<div class="jv-lejos" id="jv-lejos" aria-hidden="true"></div>
 		<div class="jv-cerca" id="jv-cerca" aria-hidden="true"></div>
@@ -38,7 +56,67 @@
 		--jv-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
 	}
 
-	.jv-viaje { height: 620vh; position: relative; }
+	.jv-viaje { position: relative; }
+	/* Cerrado: solo se ve el lanzador. Abierto: la sección crece y el scroll mueve la cámara */
+	.jv-viaje.jv-on { height: 620vh; }
+	.jv-viaje:not(.jv-on) .jv-escena { display: none; }
+	.jv-viaje.jv-on .jv-launcher { display: none; }
+
+	/* ---------- lanzador ---------- */
+	.jv-launcher {
+		position: relative; min-height: min(90vh, 780px); display: grid; place-items: center;
+		padding: 6rem 1.2rem 4rem; overflow: hidden;
+		background: radial-gradient(ellipse at 50% 45%, rgba(0, 240, 255, 0.07) 0, transparent 70%);
+	}
+	.jv-rain {
+		position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+		-webkit-mask: radial-gradient(ellipse at 50% 50%, transparent 20%, #000 80%);
+		mask: radial-gradient(ellipse at 50% 50%, transparent 20%, #000 80%);
+	}
+	.jv-lbox { position: relative; z-index: 1; width: min(560px, 100%); display: grid; gap: 1.1rem; justify-items: center; text-align: center; }
+	.jv-lwin { width: 100%; text-align: left; }
+	.jv-lterm { height: 210px; }
+	.jv-launcher h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--color-text); }
+	.jv-launcher p { color: var(--color-text-muted); max-width: 30rem; line-height: 1.55; }
+	#jv-lhint { font: 0.78rem var(--jv-mono); color: var(--color-text-muted); }
+
+	.jv-go {
+		display: inline-flex; align-items: center; gap: 0.7rem; cursor: pointer;
+		padding: 1rem 1.6rem; font: 700 1rem var(--jv-mono); letter-spacing: 0.02em;
+		color: var(--color-primary); background: rgba(0, 240, 255, 0.06);
+		border: 2px solid var(--color-primary); border-radius: 10px;
+		transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
+		animation: jvPulse 2.4s ease-out infinite;
+	}
+	.jv-go:hover, .jv-go:focus-visible {
+		background: var(--color-primary); color: var(--color-bg);
+		box-shadow: 0 0 28px rgba(0, 240, 255, 0.55); transform: translateY(-2px);
+	}
+	.jv-go:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 4px; }
+	.jv-go:disabled { cursor: progress; animation: none; opacity: 0.85; transform: none; }
+	.jv-prompt { color: var(--color-secondary); }
+	.jv-go:hover .jv-prompt, .jv-go:focus-visible .jv-prompt { color: var(--color-bg); }
+	.jv-caret { display: inline-block; width: 0.6em; height: 1.05em; background: currentColor; vertical-align: -0.15em; animation: jvBlink 1s steps(1) infinite; }
+	.jv-go:hover #jv-gotxt { animation: jvGlitch 0.35s steps(2) 1; }
+	@keyframes jvBlink { 50% { opacity: 0; } }
+	@keyframes jvPulse { 0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(0, 240, 255, 0); } }
+	@keyframes jvGlitch {
+		0% { text-shadow: 2px 0 var(--color-accent), -2px 0 var(--color-secondary); }
+		50% { text-shadow: -2px 0 var(--color-accent), 2px 0 var(--color-secondary); transform: translateX(1px); }
+		100% { text-shadow: none; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.jv-go, .jv-caret, .jv-go:hover #jv-gotxt { animation: none; }
+	}
+
+	/* botón para salir del recorrido */
+	.jv-exit {
+		position: absolute; top: 5.6rem; right: max(2rem, calc((100vw - 1300px) / 2)); z-index: 7;
+		font: 0.78rem var(--jv-mono); color: var(--color-text-muted); cursor: pointer;
+		background: rgba(20, 27, 58, 0.88); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px;
+		padding: 0.5rem 0.8rem; transition: all 0.2s;
+	}
+	.jv-exit:hover, .jv-exit:focus-visible { color: var(--color-bg); background: var(--color-accent); border-color: var(--color-accent); outline: none; }
 
 	/* La escena se fija por JS (sticky no funciona con overflow-x:hidden en html/body) */
 	.jv-escena {
@@ -152,7 +230,10 @@
 	.jv-toast.jv-warn .jv-pk { background: var(--color-accent); box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.25); }
 
 	@media (max-width: 900px) {
-		.jv-viaje { height: 520vh; }
+		.jv-viaje.jv-on { height: 520vh; }
+		.jv-launcher { padding-top: 5.5rem; }
+		.jv-lterm { height: 190px; }
+		.jv-exit { top: 5rem; right: 1rem; }
 		.jv-nodo { width: 300px; margin-left: -150px; }
 		.jv-body { height: 190px; }
 		.jv-ficha { left: 1rem; right: 1rem; top: auto; bottom: 3.6rem; width: auto; transform: none; padding: 1.1rem; }
@@ -215,6 +296,10 @@
 			open: 'Abrir sitio', ask: 'Pedir esto',
 			ok: '[ok] ping 12 ms', node: 'trace →',
 			fast: '[!!] scroll muy rápido: se pierden paquetes. Más despacio.',
+			go: './iniciar-recorrido.sh', hint: 'Opcional · dura menos de un minuto · puedes salir cuando quieras',
+			exit: '✕ salir del recorrido  [esc]',
+			who: 'frontend dev + soporte IT', ls: 'web/  soporte/  redes/  servidores/', ready: 'recorrido.sh listo',
+			boot: ['cargando nodos... 8/8', 'conectando con el servidor...', 'ping 12 ms'], run: 'ejecutando...',
 		},
 		en: {
 			title: 'A tour of what I do',
@@ -222,6 +307,10 @@
 			open: 'Open site', ask: 'Ask for this',
 			ok: '[ok] ping 12 ms', node: 'trace →',
 			fast: '[!!] scrolling too fast: packets dropped. Slow down.',
+			go: './start-tour.sh', hint: 'Optional · takes under a minute · leave any time',
+			exit: '✕ exit the tour  [esc]',
+			who: 'frontend dev + IT support', ls: 'web/  support/  networks/  servers/', ready: 'tour.sh ready',
+			boot: ['loading nodes... 8/8', 'connecting to the server...', 'ping 12 ms'], run: 'running...',
 		},
 		it: {
 			title: 'Un viaggio in ciò che faccio',
@@ -229,6 +318,10 @@
 			open: 'Apri il sito', ask: 'Richiedi questo',
 			ok: '[ok] ping 12 ms', node: 'trace →',
 			fast: '[!!] scroll troppo veloce: pacchetti persi. Più piano.',
+			go: './avvia-viaggio.sh', hint: 'Facoltativo · dura meno di un minuto · puoi uscire quando vuoi',
+			exit: '✕ esci dal viaggio  [esc]',
+			who: 'frontend dev + supporto IT', ls: 'web/  supporto/  reti/  server/', ready: 'viaggio.sh pronto',
+			boot: ['caricamento nodi... 8/8', 'connessione al server...', 'ping 12 ms'], run: 'in esecuzione...',
 		},
 	};
 
@@ -248,7 +341,7 @@
 	const DEPTH = Z0 + NODOS.length * STEP + 300;
 	let nodos: HTMLElement[] = [];
 	let piezas: HTMLElement[] = [];
-	let activa = -1, lastP = -1, pend = false;
+	let activa = -1, lastP = -1, pend = false, on = false, busy = false;
 
 	function cuerpo(n: Nodo): string {
 		switch (n.k) {
@@ -304,6 +397,12 @@
 		const t = TXT[lang()];
 		$('#jv-title').textContent = t.title;
 		$('#jv-sub').textContent = t.sub;
+		$('#jv-ltitle').textContent = t.title;
+		$('#jv-lsub').textContent = t.sub;
+		$('#jv-lhint').textContent = t.hint;
+		$('#jv-exit').textContent = t.exit;
+		if (!busy) $('#jv-gotxt').textContent = t.go;
+		escribirTerm(true);
 	}
 
 	function ficha(i: number) {
@@ -322,6 +421,7 @@
 
 	function tick() {
 		pend = false;
+		if (!on) return;
 		const r = viaje.getBoundingClientRect();
 		// Fijar o soltar la escena según dónde esté la sección
 		esc.classList.toggle('jv-fija', r.top <= 0 && r.bottom > innerHeight);
@@ -369,14 +469,155 @@
 
 	let rw = innerWidth;
 	addEventListener('resize', () => {
-		if (innerWidth !== rw) { rw = innerWidth; construir(); } else { lastP = -1; tick(); }
+		if (innerWidth !== rw) { rw = innerWidth; if (on) construir(); } else { lastP = -1; tick(); }
 	}, { passive: true });
 
 	// Idioma: misma señal que usa el resto del sitio (atributo data-lang en <html>)
-	new MutationObserver(() => { textos(); ficha(activa); toast(TXT[lang()].ok); })
+	new MutationObserver(() => { textos(); if (on) { ficha(activa); toast(TXT[lang()].ok); } })
 		.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
+	/* ============ Lanzador: terminal + lluvia de código + botón ============ */
+	const term = $('#jv-term');
+	const goBtn = $('#jv-go') as HTMLButtonElement;
+	let tipeado = false, tipeando = false, tTimer: number | undefined;
+	const esc2 = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+	// Líneas "de comandos" que se escriben solas (o aparecen ya escritas si hay reduced-motion)
+	function lineas(): string[] {
+		const t = TXT[lang()];
+		return [
+			'<span class="jv-p">$ </span>whoami',
+			'<span class="jv-ok">›</span> alexer — ' + esc2(t.who),
+			'<span class="jv-p">$ </span>ls servicios/',
+			esc2(t.ls),
+			'<span class="jv-p">$ </span>cat estado.log',
+			'<span class="jv-ok">[ok]</span> ' + esc2(t.ready),
+		];
+	}
+	const plano = (h: string) => h.replace(/<[^>]+>/g, '');
+
+	function escribirTerm(estatico = false) {
+		const ls = lineas();
+		if (estatico || reduce || tipeado) {
+			clearTimeout(tTimer); tipeando = false; tipeado = true;
+			if (!busy) term.innerHTML = ls.join('\n') + '\n<span class="jv-p">$ </span><span class="jv-caret"></span>';
+			return;
+		}
+		if (tipeando) return;
+		tipeando = true;
+		let li = 0, ci = 0, out = '';
+		const paso = () => {
+			if (li >= ls.length) { tipeando = false; tipeado = true; term.innerHTML = out + '<span class="jv-p">$ </span><span class="jv-caret"></span>'; return; }
+			const total = plano(ls[li]).length;
+			ci++;
+			// Se muestra la línea completa con sus colores en cuanto termina; mientras tanto, texto plano
+			const parcial = ci >= total ? ls[li] : esc2(plano(ls[li]).slice(0, ci).replace(/&gt;/g, '>'));
+			term.innerHTML = out + parcial + '<span class="jv-caret"></span>';
+			if (ci >= total) { out += ls[li] + '\n'; li++; ci = 0; tTimer = window.setTimeout(paso, 260); }
+			else tTimer = window.setTimeout(paso, 22 + Math.random() * 30);
+		};
+		paso();
+	}
+
+	// Lluvia de código (canvas). Solo se anima mientras el lanzador está en pantalla.
+	const cv = $('#jv-rain') as unknown as HTMLCanvasElement;
+	const cx = cv.getContext('2d');
+	const CH = '01{}</>;=$#_ssh404200OKSELECT'.split('');
+	let cols: number[] = [], vel = 1, raf = 0, visible = false, fs = 15;
+	function medir() {
+		const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+		cv.width = w * dpr; cv.height = h * dpr;
+		cx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+		cols = Array.from({ length: Math.ceil(w / fs) }, () => Math.random() * -40);
+	}
+	function lluvia() {
+		raf = 0;
+		if (!cx || !visible || on) return;
+		const w = cv.clientWidth, h = cv.clientHeight;
+		cx.fillStyle = 'rgba(10,14,39,0.16)'; cx.fillRect(0, 0, w, h);
+		cx.font = fs + 'px "Courier New", monospace';
+		cols.forEach((y, i) => {
+			const c = CH[(Math.random() * CH.length) | 0];
+			cx.fillStyle = Math.random() < 0.06 ? '#00ff88' : 'rgba(0,240,255,0.55)';
+			cx.fillText(c, i * fs, y * fs);
+			cols[i] = y * fs > h && Math.random() > 0.975 ? 0 : y + (0.35 + (i % 5) * 0.08) * vel;
+		});
+		raf = requestAnimationFrame(lluvia);
+	}
+	if (!reduce && cx) {
+		medir();
+		addEventListener('resize', () => { if (!on) medir(); }, { passive: true });
+		new IntersectionObserver((es) => {
+			visible = es[0].isIntersecting;
+			if (visible && !raf) raf = requestAnimationFrame(lluvia);
+			if (visible) escribirTerm();
+		}, { threshold: 0.15 }).observe($('#jv-launcher'));
+	} else {
+		// sin animación: la terminal aparece ya escrita
+		escribirTerm(true);
+	}
+
+	// Efecto "decode" del texto del botón al pasar el ratón / enfocar
+	function decodificar(el: HTMLElement, fin: string, ms = 420) {
+		if (reduce) { el.textContent = fin; return; }
+		const t0 = performance.now(), ab = '01{}</>#$%&=+*';
+		const f = (now: number) => {
+			const k = Math.min(1, (now - t0) / ms), fijo = Math.floor(k * fin.length);
+			el.textContent = fin.slice(0, fijo) + Array.from(fin.slice(fijo), (c) => c === ' ' ? ' ' : ab[(Math.random() * ab.length) | 0]).join('');
+			if (k < 1) requestAnimationFrame(f); else el.textContent = fin;
+		};
+		requestAnimationFrame(f);
+	}
+	goBtn.addEventListener('mouseenter', () => { if (!busy) decodificar($('#jv-gotxt'), TXT[lang()].go); });
+	goBtn.addEventListener('focus', () => { if (!busy) decodificar($('#jv-gotxt'), TXT[lang()].go); });
+
+	function abrir() {
+		on = true; busy = false;
+		viaje.classList.add('jv-on');
+		goBtn.setAttribute('aria-expanded', 'true');
+		construir();
+		// Llevar la vista al inicio del recorrido (la sección es la misma, solo crece)
+		scrollTo({ top: viaje.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+		lastY = scrollY; lastP = -1; tick();
+		toast(TXT[lang()].ok);
+		($('#jv-exit') as HTMLButtonElement).focus({ preventScroll: true });
+	}
+
+	function cerrar() {
+		if (!on) return;
+		on = false; activa = -1;
+		viaje.classList.remove('jv-on');
+		esc.classList.remove('jv-fija', 'jv-fin');
+		mundo.innerHTML = '';
+		goBtn.setAttribute('aria-expanded', 'false');
+		goBtn.disabled = false; busy = false;
+		textos();
+		scrollTo({ top: viaje.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+		if (!reduce) { medir(); if (!raf) { visible = true; raf = requestAnimationFrame(lluvia); } }
+		goBtn.focus({ preventScroll: true });
+	}
+
+	goBtn.addEventListener('click', () => {
+		if (busy || on) return;
+		if (reduce) { abrir(); return; }
+		busy = true; goBtn.disabled = true; vel = 6;
+		const t = TXT[lang()];
+		$('#jv-gotxt').textContent = t.run;
+		clearTimeout(tTimer); tipeando = false;
+		let out = term.innerHTML.replace(/<span class="jv-caret"><\/span>/g, '').replace(/<span class="jv-p">\$ <\/span>$/, '');
+		out += '<span class="jv-p">$ </span>./recorrido.sh\n';
+		let i = 0;
+		const siguiente = () => {
+			if (i >= t.boot.length) { window.setTimeout(() => { vel = 1; abrir(); }, 350); return; }
+			out += '<span class="jv-ok">[ok]</span> ' + esc2(t.boot[i++]) + '\n';
+			term.innerHTML = out + '<span class="jv-caret"></span>';
+			(term.parentElement as HTMLElement).scrollTop = 1e6;
+			window.setTimeout(siguiente, 380);
+		};
+		siguiente();
+	});
+	$('#jv-exit').addEventListener('click', cerrar);
+	addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) cerrar(); });
+
 	textos();
-	construir();
-	toast(TXT[lang()].ok);
 </script>
